@@ -52,6 +52,7 @@ class HomeController extends ChangeNotifier {
   late HomeState _state = HomeLoading(sky: _skyWithoutWeather());
   late DateTime _loadedAt;
   GeoPoint? _lastPoint;
+  bool _isLoading = false;
 
   /// Cada carga recebe um número. Só a mais nova pode mudar o estado.
   int _turn = 0;
@@ -66,7 +67,15 @@ class HomeController extends ChangeNotifier {
   Future<void> resume() async {
     // A idade da medição muda mesmo sem carga nova.
     notifyListeners();
-    if (now().difference(_loadedAt) > _staleAfter) await _load();
+    // Fechar a janela de permissão também traz o app de volta.
+    if (_isLoading) return;
+    final failed = switch (_state) {
+      HomeFailed() || HomeNeedsStation() => true,
+      HomeReading(weather: null) => true,
+      HomeWithStations(:final isSaved) => isSaved,
+      HomeLoading() => false,
+    };
+    if (failed || now().difference(_loadedAt) > _staleAfter) await _load();
   }
 
   Future<void> retry() {
@@ -102,6 +111,15 @@ class HomeController extends ChangeNotifier {
   Future<void> _load({bool askPermission = false}) async {
     final turn = ++_turn;
     _loadedAt = now();
+    _isLoading = true;
+    try {
+      await _run(turn, askPermission);
+    } finally {
+      if (turn == _turn) _isLoading = false;
+    }
+  }
+
+  Future<void> _run(int turn, bool askPermission) async {
     final choice = _cache.chosenStation;
     final locating = choice == null ? _locate(askPermission) : null;
 

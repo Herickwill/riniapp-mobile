@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:riniapp/domain/air.dart';
 import 'package:riniapp/domain/location.dart';
+import 'package:riniapp/domain/source_exception.dart';
 import 'package:riniapp/domain/weather.dart';
 import 'package:riniapp/home/home_state.dart';
 
@@ -288,5 +289,42 @@ void main() {
     world.now = afternoon.add(const Duration(minutes: 11));
     await world.controller.resume();
     expect(world.air.calls, 2);
+  });
+
+  test('ao voltar, tenta de novo logo depois de uma falha', () async {
+    final world = await World.create();
+    world.air.answer = () async => throw const SourceException('sem rede');
+    await world.controller.start();
+    expect(world.controller.state, isA<HomeFailed>());
+
+    world.air.answer = () async => [pinheiros()];
+    await world.controller.resume();
+
+    expect(world.controller.state, isA<HomeReading>());
+  });
+
+  test('ao voltar, busca de novo o clima que falhou', () async {
+    final world = await World.create();
+    world.weather.answer = (_) async => throw const SourceException('sem rede');
+    await world.controller.start();
+    expect((world.controller.state as HomeReading).weather, isNull);
+
+    world.weather.answer = (_) async => clearDay;
+    await world.controller.resume();
+
+    expect((world.controller.state as HomeReading).weather, clearDay);
+  });
+
+  test('voltar durante uma carga não começa outra', () async {
+    final world = await World.create();
+    final slow = Completer<List<Station>>();
+    world.air.answer = () => slow.future;
+    final first = world.controller.start();
+    await world.controller.resume();
+    expect(world.air.calls, 1);
+
+    slow.complete([pinheiros()]);
+    await first;
+    expect(world.controller.state, isA<HomeReading>());
   });
 }
