@@ -11,7 +11,6 @@ import 'package:riniapp/domain/source_exception.dart';
 
 String _fixture(String name) => File('test/fixtures/$name').readAsStringSync();
 
-/// CETESB com as respostas gravadas. [bodies] troca a resposta de uma camada.
 CetesbAirSource _cetesb({
   Map<int, String> bodies = const {},
   int? offline,
@@ -54,7 +53,6 @@ void main() {
   test('converte a hora de São Paulo no instante correto', () async {
     final station = await _station(_cetesb(), 'Parque D.Pedro II');
 
-    // A CETESB publicou 20:00 em São Paulo, que é UTC-3.
     expect(station.reading!.measuredAt, DateTime.utc(2026, 12, 13, 23));
   });
 
@@ -123,6 +121,19 @@ void main() {
       (await source.stations()).where((s) => s.reading != null),
       isNotEmpty,
     );
+  });
+
+  test('linha incompleta some sem afetar as outras estações', () async {
+    final stations = jsonDecode(_fixture('cetesb_6.json'));
+    final rows = (stations['features'] as List).map((f) => f['attributes']);
+    final broken = rows.firstWhere((a) => a['Nome'] != 'Parque D.Pedro II');
+    final name = broken['Nome'];
+    broken['Municipio'] = null;
+
+    final result = await _cetesb(bodies: {6: jsonEncode(stations)}).stations();
+
+    expect(result.map((s) => s.name), contains('Parque D.Pedro II'));
+    expect(result.map((s) => s.name), isNot(contains(name)));
   });
 
   test('erro do ArcGIS com HTTP 200 é falha', () {

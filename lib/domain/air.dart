@@ -2,7 +2,6 @@ import 'place.dart';
 
 enum Pollutant { pm25, pm10, o3, no2, so2, co }
 
-/// Faixas do IQAr, o índice brasileiro de qualidade do ar.
 enum AirLevel {
   good(maxIndex: 40),
   moderate(maxIndex: 80),

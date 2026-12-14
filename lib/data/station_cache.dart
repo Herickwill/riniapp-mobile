@@ -6,8 +6,8 @@ import '../domain/air.dart';
 import '../domain/place.dart';
 
 const _key = 'stations';
+const _chosenKey = 'chosenStation';
 
-/// Guarda no aparelho a última lista de estações.
 class StationCache {
   const StationCache(this._preferences);
 
@@ -16,7 +16,6 @@ class StationCache {
   Future<void> save(List<Station> stations) =>
       _preferences.setString(_key, jsonEncode(stations.map(_toJson).toList()));
 
-  /// Nulo quando não há nada salvo ou quando o conteúdo está ilegível.
   List<Station>? load() {
     final saved = _preferences.getString(_key);
     if (saved == null) return null;
@@ -29,6 +28,14 @@ class StationCache {
       return null;
     }
   }
+
+  /// Nome da estação escolhida, ou nulo quando vale a localização do aparelho.
+  String? get chosenStation => _preferences.getString(_chosenKey);
+
+  Future<void> choose(String station) =>
+      _preferences.setString(_chosenKey, station);
+
+  Future<void> clearChoice() => _preferences.remove(_chosenKey);
 }
 
 Map<String, Object?> _toJson(Station station) => {

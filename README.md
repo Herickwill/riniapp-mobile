@@ -3,6 +3,7 @@
 App Android que mostra a qualidade do ar no estado de São Paulo para quem tem rinite. O app exige Android 14 ou mais recente.
 
 Os requisitos e as etapas estão em [requisitos do MVP 0](docs/mvp-0.md).
+As fontes dos textos sobre poluentes estão em [fontes dos textos de saúde](docs/textos-de-saude.md).
 
 ## Preparar o ambiente
 

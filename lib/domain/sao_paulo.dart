@@ -1,11 +1,9 @@
 import 'place.dart';
 import 'sao_paulo_outline.dart';
 
-/// Diz se o ponto fica no estado de São Paulo.
 bool isInSaoPaulo(GeoPoint point) =>
     saoPauloOutline.any((ring) => _contains(ring, point));
 
-/// Conta as arestas que uma semirreta para leste cruza. Ímpar é dentro.
 bool _contains(List<GeoPoint> ring, GeoPoint point) {
   var inside = false;
   var a = ring.last;

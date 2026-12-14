@@ -26,7 +26,6 @@ const _pollutantCodes = {
   'SO2': Pollutant.so2,
 };
 
-/// Índices de um poluente por estação e hora local.
 typedef _Indexes = Map<(String, DateTime), int>;
 
 const _unexpected = SourceException('A CETESB mudou o formato da resposta');
@@ -38,7 +37,7 @@ class CetesbAirSource implements AirSource {
 
   @override
   Future<List<Station>> stations() async {
-    final stationRows = _rows(_stationLayer, {
+    final stationRows = _rows(_stationLayer, const Duration(seconds: 15), {
       'outFields': 'Nome,Municipio,DATA,Indice,POLUENTE,MsgSaude',
       'outSR': '4326',
     });
@@ -50,16 +49,15 @@ class CetesbAirSource implements AirSource {
 
     final rows = await stationRows;
     final byPollutant = Map.fromEntries(await indexes);
-    final stations = [for (final row in rows) _station(row, byPollutant)];
+    final stations = [for (final row in rows) ?_station(row, byPollutant)];
     // Uma lista sem medições apagaria o último dado salvo.
     if (stations.every((s) => s.reading == null)) throw _unexpected;
     return stations;
   }
 
-  /// Vazio se a camada falhar: o índice geral vale mais que o detalhe.
   Future<_Indexes> _indexes(int layer) async {
     try {
-      final rows = await _rows(layer, {
+      final rows = await _rows(layer, const Duration(seconds: 5), {
         'outFields': 'STATNM,M1,TM1',
         'returnGeometry': 'false',
       });
@@ -69,7 +67,11 @@ class CetesbAirSource implements AirSource {
     }
   }
 
-  Future<List<Object?>> _rows(int layer, Map<String, String> query) async {
+  Future<List<Object?>> _rows(
+    int layer,
+    Duration timeout,
+    Map<String, String> query,
+  ) async {
     final json = await fetchJson(
       _client,
       Uri.https(
@@ -77,6 +79,7 @@ class CetesbAirSource implements AirSource {
         '/server/rest/services/QUALAR/CETESB_QUALAR/MapServer/$layer/query',
         {'where': '1=1', 'f': 'json', ...query},
       ),
+      timeout: timeout,
     );
     // O ArcGIS responde 200 com {"error": ...} quando falha.
     if (json case {'features': final List<Object?> rows}) return rows;
@@ -84,7 +87,7 @@ class CetesbAirSource implements AirSource {
   }
 }
 
-Station _station(Object? row, Map<Pollutant, _Indexes> byPollutant) {
+Station? _station(Object? row, Map<Pollutant, _Indexes> byPollutant) {
   if (row case {
     'attributes': {
       'Nome': final String name,
@@ -105,11 +108,9 @@ Station _station(Object? row, Map<Pollutant, _Indexes> byPollutant) {
           : _reading(name, index, code, date, message, byPollutant),
     );
   }
-  throw _unexpected;
+  return null;
 }
 
-/// Nulo quando o poluente ou a hora são desconhecidos. Assim, uma estação com
-/// problema não derruba as outras.
 AirReading? _reading(
   String station,
   int index,
@@ -141,7 +142,6 @@ AirReading? _reading(
   );
 }
 
-/// Nulo quando a estação não mediu o poluente.
 MapEntry<(String, DateTime), int>? _index(Object? row) {
   if (row case {
     'attributes': {
@@ -157,5 +157,5 @@ MapEntry<(String, DateTime), int>? _index(Object? row) {
     );
     return MapEntry((station, localHour), index);
   }
-  throw _unexpected;
+  return null;
 }

@@ -40,7 +40,7 @@ void main() {
     expect((await _openMeteo(body).at(_pracaDaSe)).isDay, isTrue);
   });
 
-  test('pede o clima do ponto informado', () async {
+  test('pede o clima com a posição arredondada', () async {
     late Uri asked;
     final source = OpenMeteoWeatherSource(
       MockClient((request) async {
@@ -51,8 +51,8 @@ void main() {
 
     await source.at(_pracaDaSe);
 
-    expect(asked.queryParameters['latitude'], '-23.5503');
-    expect(asked.queryParameters['longitude'], '-46.6339');
+    expect(asked.queryParameters['latitude'], '-23.55');
+    expect(asked.queryParameters['longitude'], '-46.63');
   });
 
   for (final (condition, codes) in [

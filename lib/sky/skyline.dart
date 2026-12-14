@@ -7,8 +7,6 @@ const skylineSize = Size(360, 230);
 
 typedef CityWindow = ({Rect rect, Color color, double seed});
 
-/// Desenha São Paulo em [skylineSize], com o chão na borda de baixo, e devolve
-/// as poucas janelas que piscam. As outras já ficam no desenho.
 List<CityWindow> paintSkyline(
   Canvas canvas,
   SkyPalette palette, {
@@ -70,7 +68,6 @@ List<CityWindow> paintSkyline(
   building(0, 26, 84);
   building(26, 20, 58);
 
-  // Altino Arantes.
   building(50, 44, 104);
   building(55, 34, 126, windows: false);
   building(60, 24, 142, windows: false);
@@ -86,7 +83,6 @@ List<CityWindow> paintSkyline(
 
   building(96, 20, 66);
 
-  // Copan.
   canvas.drawPath(
     Path()
       ..moveTo(118, base)
@@ -113,7 +109,6 @@ List<CityWindow> paintSkyline(
 
   building(188, 17, 50);
 
-  // MASP.
   final pillar = Paint()
     ..color = isDay ? const Color(0xFFB8473F) : const Color(0xFF7D2F33);
   canvas.drawRect(const Rect.fromLTWH(209, 178, 5, 52), pillar);
@@ -127,7 +122,6 @@ List<CityWindow> paintSkyline(
 
   building(268, 16, 70);
 
-  // Ponte Estaiada.
   final tower = Paint()
     ..color = palette.city
     ..strokeWidth = 5;
