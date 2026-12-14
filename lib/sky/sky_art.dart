@@ -307,29 +307,22 @@ class SkyArt {
       ..save()
       ..translate(center.dx, center.dy);
     final glowRadius = 150 * (1 + .045 * sin(t * .9));
-    canvas.drawCircle(
-      Offset.zero,
-      glowRadius,
-      Paint()
-        ..shader = Gradient.radial(
-          Offset.zero,
-          glowRadius,
-          isDay
-              ? const [
-                  Color(0xF2FFF1B0),
-                  Color(0x5CFFF0B4),
-                  Color(0x1CFFF8DA),
-                  Color(0x00FFFFFF),
-                ]
-              : const [
-                  Color(0x5CCDE0FF),
-                  Color(0x1FB4CEFA),
-                  Color(0x0AB4CEFA),
-                  Color(0x00B4CEFA),
-                ],
-          const [.17, .5, .77, 1],
-        ),
-    );
+    // Três brilhos de duas cores. Com um só gradiente de várias cores, o
+    // Android desenha um anel escuro em cada parada intermediária.
+    for (final (reach, color)
+        in isDay
+            ? const [
+                (1.0, Color(0x7AFFF8DA)),
+                (.77, Color(0x66FFF0B4)),
+                (.5, Color(0xB3FFF1B0)),
+              ]
+            : const [
+                (1.0, Color(0x2CB4CEFA)),
+                (.77, Color(0x1AB4CEFA)),
+                (.5, Color(0x46CDE0FF)),
+              ]) {
+      _paintGlow(canvas, Offset.zero, glowRadius * reach, color);
+    }
     if (isDay) {
       _paintRays(canvas, t, t * .05, 1.85, .15, const Color(0xBFFFE582));
       _paintRays(canvas, t + 1, t * -.035, 2.15, .1, const Color(0x80FFF7CD));
