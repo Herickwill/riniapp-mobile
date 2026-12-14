@@ -1,0 +1,60 @@
+{
+  "features": [
+    {
+      "attributes": {
+        "Nome": "Americana",
+        "Municipio": "AMERICANA",
+        "DATA": "2026-12-13 20:00:00.000",
+        "Indice": null,
+        "POLUENTE": null,
+        "MsgSaude": null
+      },
+      "geometry": {
+        "x": -47.34745636799994,
+        "y": -22.724506901327008
+      }
+    },
+    {
+      "attributes": {
+        "Nome": "Araçatuba",
+        "Municipio": "ARACATUBA",
+        "DATA": "2026-12-13 20:00:00.000",
+        "Indice": 20,
+        "POLUENTE": "O3",
+        "MsgSaude": "--"
+      },
+      "geometry": {
+        "x": -50.439316849999955,
+        "y": -21.18684109936349
+      }
+    },
+    {
+      "attributes": {
+        "Nome": "Parque D.Pedro II",
+        "Municipio": "SAO PAULO",
+        "DATA": "2026-12-13 20:00:00.000",
+        "Indice": 40,
+        "POLUENTE": "MP2.5",
+        "MsgSaude": "--"
+      },
+      "geometry": {
+        "x": -46.62777375099995,
+        "y": -23.544862691308342
+      }
+    },
+    {
+      "attributes": {
+        "Nome": "Taboão da Serra",
+        "Municipio": "TABOAO DA SERRA",
+        "DATA": "2026-12-13 20:00:00.000",
+        "Indice": 53,
+        "POLUENTE": "MP2.5",
+        "MsgSaude": "Pessoas com doenças cardíacas ou pulmonares, procurem reduzir esforço pesado ao ar livre. "
+      },
+      "geometry": {
+        "x": -46.75829436799995,
+        "y": -23.609323863306898
+      }
+    }
+  ]
+}
