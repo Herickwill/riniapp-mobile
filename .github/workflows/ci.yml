@@ -31,4 +31,11 @@ jobs:
       - run: dart format --output=none --set-exit-if-changed lib test tool
       - run: flutter analyze
       - run: flutter test
-      - run: flutter build apk --debug --target-platform android-arm64
+      # O Maven Central às vezes recusa os runners do GitHub com o erro 429.
+      - name: Gera o APK
+        run: |
+          for espera in 30 60 0; do
+            flutter build apk --debug --target-platform android-arm64 && exit 0
+            sleep "$espera"
+          done
+          exit 1
