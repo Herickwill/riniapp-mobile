@@ -26,8 +26,8 @@ extension PollutantText on Pollutant {
 
   String get description => switch (this) {
     Pollutant.pm25 =>
-      'São partículas muito pequenas de fumaça. Vêm de veículos, queimadas e '
-          'indústrias, e chegam ao fundo dos pulmões.',
+      'São partículas muito pequenas, sólidas ou líquidas. Vêm de veículos, '
+          'queimadas e indústrias, e chegam ao fundo dos pulmões.',
     Pollutant.pm10 =>
       'São poeira, fuligem e outras partículas em suspensão. Vêm do trânsito, '
           'de obras e do solo seco.',
@@ -45,20 +45,21 @@ extension PollutantText on Pollutant {
           'combustíveis, principalmente em veículos.',
   };
 
+  /// As fontes de cada texto estão em docs/textos-de-saude.md.
   String get rhinitisEffect => switch (this) {
     Pollutant.pm25 =>
-      'Podem irritar o nariz e agravar espirros, coriza e nariz entupido.',
+      'Podem irritar as vias respiratórias. Estudos associam essas partículas '
+          'à rinite, mas os resultados variam.',
     Pollutant.pm10 =>
-      'Boa parte fica retida no nariz e na garganta. Pode causar espirros, '
-          'coceira e nariz entupido.',
+      'Boa parte fica retida no nariz e na garganta. Podem irritar as vias '
+          'respiratórias.',
     Pollutant.o3 =>
-      'Irrita o nariz, a garganta e os olhos. Pode deixar o nariz mais '
-          'sensível a pólen, ácaros e outros alérgenos.',
+      'Irrita a garganta e as vias respiratórias. Junto com o pólen, pode '
+          'piorar os sintomas de quem tem alergia.',
     Pollutant.no2 =>
-      'Irrita as vias respiratórias. Pode aumentar a reação a pólen, ácaros e '
-          'outros alérgenos.',
-    Pollutant.so2 =>
-      'Irrita o nariz e a garganta. Pode causar coriza, tosse e ardência.',
+      'Irrita as vias respiratórias. Pode aumentar a reação a alérgenos, como '
+          'o pólen.',
+    Pollutant.so2 => 'Em níveis altos, causa ardência no nariz e na garganta.',
     Pollutant.co =>
       'Não costuma irritar o nariz. Em níveis altos, reduz o oxigênio que o '
           'sangue leva ao corpo.',
