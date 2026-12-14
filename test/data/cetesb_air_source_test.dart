@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -108,6 +109,20 @@ void main() {
         Pollutant.o3: 38,
       });
     }
+  });
+
+  test('poluente desconhecido afeta só a estação dele', () async {
+    final stations = jsonDecode(_fixture('cetesb_6.json'));
+    final rows = (stations['features'] as List).map((f) => f['attributes']);
+    rows.singleWhere((a) => a['Nome'] == 'Parque D.Pedro II')['POLUENTE'] =
+        'MP1';
+    final source = _cetesb(bodies: {6: jsonEncode(stations)});
+
+    expect((await _station(source, 'Parque D.Pedro II')).reading, isNull);
+    expect(
+      (await source.stations()).where((s) => s.reading != null),
+      isNotEmpty,
+    );
   });
 
   test('erro do ArcGIS com HTTP 200 é falha', () {

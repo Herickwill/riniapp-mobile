@@ -107,7 +107,9 @@ Station _station(Object? row, Map<Pollutant, _Indexes> byPollutant) {
   throw _unexpected;
 }
 
-AirReading _reading(
+/// Nulo quando o poluente ou a hora são desconhecidos. Assim, uma estação com
+/// problema não derruba as outras.
+AirReading? _reading(
   String station,
   int index,
   String? code,
@@ -119,7 +121,7 @@ AirReading _reading(
   // A hora é a de São Paulo. O "Z" só impede que o fuso do aparelho entre na
   // conta e deixa a hora comparável com TM1.
   final localHour = DateTime.tryParse('${date}Z');
-  if (dominant == null || localHour == null) throw _unexpected;
+  if (dominant == null || localHour == null) return null;
 
   final healthMessage = message?.trim();
   return AirReading(
