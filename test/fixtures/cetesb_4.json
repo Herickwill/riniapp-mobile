@@ -1,0 +1,25 @@
+{
+  "features": [
+    {
+      "attributes": {
+        "STATNM": "Parque D.Pedro II",
+        "M1": 38,
+        "TM1": 1797192000000
+      }
+    },
+    {
+      "attributes": {
+        "STATNM": "Araçatuba",
+        "M1": 20,
+        "TM1": 1797192000000
+      }
+    },
+    {
+      "attributes": {
+        "STATNM": "Americana",
+        "M1": null,
+        "TM1": 1797192000000
+      }
+    }
+  ]
+}

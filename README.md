@@ -22,10 +22,20 @@ export PATH="$HOME/development/flutter/bin:$PATH"
 ## Verificar o código
 
 ```bash
-dart format lib test
+dart format lib test tool
 flutter analyze
 flutter test
 ```
+
+## Conferir as fontes de dados
+
+Este comando consulta a CETESB e a Open-Meteo de verdade e mostra a medição mais próxima da Praça da Sé:
+
+```bash
+dart run tool/conferir_fontes.dart
+```
+
+O contorno do estado em `lib/domain/sao_paulo_outline.dart` vem do IBGE. Para gerar o arquivo de novo, execute `tool/gerar_contorno_sp.py`.
 
 ## Abrir o app no emulador pelo WSL
 

@@ -1,0 +1,18 @@
+{
+  "features": [
+    {
+      "attributes": {
+        "STATNM": "Parque D.Pedro II",
+        "M1": 2,
+        "TM1": 1797192000000
+      }
+    },
+    {
+      "attributes": {
+        "STATNM": "Taboão da Serra",
+        "M1": 1,
+        "TM1": 1797192000000
+      }
+    }
+  ]
+}
