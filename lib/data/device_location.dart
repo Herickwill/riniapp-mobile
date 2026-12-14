@@ -1,10 +1,14 @@
+import 'dart:async';
+
 import 'package:geolocator/geolocator.dart';
 
 import '../domain/location.dart';
 import '../domain/place.dart';
 
 class DeviceLocation implements LocationSource {
-  const DeviceLocation();
+  /// O Google pode abrir um aviso para melhorar a precisão. Depois de uma
+  /// recusa, só um pedido da pessoa pode abrir o aviso de novo.
+  bool _declinedAccuracy = false;
 
   @override
   Future<LocationResult> locate({required bool askPermission}) async {
@@ -24,6 +28,15 @@ class DeviceLocation implements LocationSource {
       if (!await Geolocator.isLocationServiceEnabled()) {
         return const LocationUnavailable(LocationProblem.serviceOff);
       }
+      if (_declinedAccuracy && !askPermission) return await _lastKnown();
+      return await _current();
+    } on Exception {
+      return const LocationUnavailable(LocationProblem.noFix);
+    }
+  }
+
+  Future<LocationResult> _current() async {
+    try {
       final position = await Geolocator.getCurrentPosition(
         // A permissão já limita o ponto ao aproximado. Com menos precisão, o
         // Android não liga o GPS, e falta ponto onde não há localização por
@@ -33,11 +46,27 @@ class DeviceLocation implements LocationSource {
           timeLimit: Duration(seconds: 10),
         ),
       );
-      return LocationFound(GeoPoint(position.latitude, position.longitude));
+      _declinedAccuracy = false;
+      return _found(position);
     } on LocationServiceDisabledException {
-      return const LocationUnavailable(LocationProblem.serviceOff);
-    } on Exception {
-      return const LocationUnavailable(LocationProblem.noFix);
+      // A localização está ligada, então esta é a recusa do aviso de precisão.
+      _declinedAccuracy = true;
+      return _lastKnown();
+    } on TimeoutException {
+      return _lastKnown();
     }
   }
+
+  Future<LocationResult> _lastKnown() async {
+    final position = await Geolocator.getLastKnownPosition();
+    if (position == null ||
+        DateTime.now().difference(position.timestamp) >
+            const Duration(hours: 1)) {
+      return const LocationUnavailable(LocationProblem.noFix);
+    }
+    return _found(position);
+  }
+
+  LocationFound _found(Position position) =>
+      LocationFound(GeoPoint(position.latitude, position.longitude));
 }

@@ -26,7 +26,7 @@ Future<void> main() async {
   final controller = HomeController(
     air: CetesbAirSource(),
     weather: OpenMeteoWeatherSource(http.Client()),
-    location: const DeviceLocation(),
+    location: DeviceLocation(),
     cache: StationCache(await SharedPreferences.getInstance()),
     now: DateTime.now,
   );
