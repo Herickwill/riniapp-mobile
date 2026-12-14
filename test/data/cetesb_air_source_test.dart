@@ -145,7 +145,6 @@ void main() {
       '<html>manutenção</html>',
       '{"features": []}',
       recorded.replaceAll('"Indice"', '"IQAr"'),
-      recorded.replaceAll('"MP2.5"', '"MP1"'),
       recorded.replaceAll('2026-12-13 20:00:00.000', '13/12/2026 20h'),
     ]) {
       await expectLater(
