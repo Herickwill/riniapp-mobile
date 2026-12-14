@@ -125,6 +125,19 @@ void main() {
     );
   });
 
+  test('linha incompleta some sem afetar as outras estações', () async {
+    final stations = jsonDecode(_fixture('cetesb_6.json'));
+    final rows = (stations['features'] as List).map((f) => f['attributes']);
+    final broken = rows.firstWhere((a) => a['Nome'] != 'Parque D.Pedro II');
+    final name = broken['Nome'];
+    broken['Municipio'] = null;
+
+    final result = await _cetesb(bodies: {6: jsonEncode(stations)}).stations();
+
+    expect(result.map((s) => s.name), contains('Parque D.Pedro II'));
+    expect(result.map((s) => s.name), isNot(contains(name)));
+  });
+
   test('erro do ArcGIS com HTTP 200 é falha', () {
     final source = _cetesb(bodies: {6: _fixture('cetesb_erro.json')});
 
