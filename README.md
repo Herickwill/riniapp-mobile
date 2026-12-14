@@ -4,6 +4,7 @@ App Android que mostra a qualidade do ar no estado de São Paulo para quem tem r
 
 Os requisitos e as etapas estão em [requisitos do MVP 0](docs/mvp-0.md).
 As fontes dos textos sobre poluentes estão em [fontes dos textos de saúde](docs/textos-de-saude.md).
+O comportamento das fontes de dados e das ferramentas está em [aprendizados técnicos](docs/aprendizados.md).
 
 ## Preparar o ambiente
 
