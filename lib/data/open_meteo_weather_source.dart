@@ -15,8 +15,9 @@ class OpenMeteoWeatherSource implements WeatherSource {
     final json = await fetchJson(
       _client,
       Uri.https('api.open-meteo.com', '/v1/forecast', {
-        'latitude': '${point.latitude}',
-        'longitude': '${point.longitude}',
+        // Cerca de 1 km: basta para o clima e expõe menos a pessoa.
+        'latitude': point.latitude.toStringAsFixed(2),
+        'longitude': point.longitude.toStringAsFixed(2),
         'current': 'temperature_2m,relative_humidity_2m,is_day,weather_code',
       }),
     );
