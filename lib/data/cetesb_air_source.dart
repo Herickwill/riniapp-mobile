@@ -49,10 +49,11 @@ class CetesbAirSource implements AirSource {
     ]);
 
     final rows = await stationRows;
-    // Uma lista vazia apagaria o último dado salvo.
-    if (rows.isEmpty) throw _unexpected;
     final byPollutant = Map.fromEntries(await indexes);
-    return [for (final row in rows) _station(row, byPollutant)];
+    final stations = [for (final row in rows) _station(row, byPollutant)];
+    // Uma lista sem medições apagaria o último dado salvo.
+    if (stations.every((s) => s.reading == null)) throw _unexpected;
+    return stations;
   }
 
   /// Vazio se a camada falhar: o índice geral vale mais que o detalhe.
