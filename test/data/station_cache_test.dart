@@ -27,7 +27,6 @@ final _stations = [
   ),
 ];
 
-/// Um cache novo sobre o mesmo armazenamento, como ao reabrir o app.
 Future<StationCache> _open() async {
   SharedPreferences.resetStatic();
   return StationCache(await SharedPreferences.getInstance());

@@ -15,7 +15,6 @@ import 'home_state.dart';
 
 typedef _Air = ({List<Station> stations, bool isSaved});
 
-/// De onde vem a medição: de uma estação escolhida ou da localização.
 sealed class _Origin {
   const _Origin();
 }
@@ -54,7 +53,6 @@ class HomeController extends ChangeNotifier {
   GeoPoint? _lastPoint;
   bool _isLoading = false;
 
-  /// Cada carga recebe um número. Só a mais nova pode mudar o estado.
   int _turn = 0;
 
   HomeState get state => _state;
@@ -63,9 +61,7 @@ class HomeController extends ChangeNotifier {
 
   Future<void> refresh() => _load();
 
-  /// O app voltou para a frente.
   Future<void> resume() async {
-    // A idade da medição muda mesmo sem carga nova.
     notifyListeners();
     // Fechar a janela de permissão também traz o app de volta.
     if (_isLoading) return;
@@ -133,7 +129,6 @@ class HomeController extends ChangeNotifier {
     final chosen = air.stations.where((s) => s.name == choice).firstOrNull;
     final origin = chosen != null
         ? _Chosen(chosen)
-        // A CETESB pode tirar do ar a estação escolhida.
         : _Located(await (locating ?? _locate(askPermission)));
     if (turn != _turn) return;
 
@@ -210,7 +205,6 @@ class HomeController extends ChangeNotifier {
     }
   }
 
-  /// Nulo quando a fonte falha e não há nada salvo.
   Future<_Air?> _fetchAir(int turn) async {
     try {
       final stations = await _air.stations();
@@ -230,7 +224,6 @@ class HomeController extends ChangeNotifier {
     }
   }
 
-  /// Sem sinal por um momento, vale o último ponto desta sessão.
   Future<LocationResult> _locate(bool askPermission) async {
     final result = await _location.locate(askPermission: askPermission);
     switch (result) {

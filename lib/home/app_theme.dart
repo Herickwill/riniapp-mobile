@@ -17,7 +17,6 @@ extension AirLevelColor on AirLevel {
 Brightness brightnessOf(Color color) =>
     ThemeData.estimateBrightnessForColor(color);
 
-/// As cores do painel, da lista e das folhas acompanham o céu.
 ThemeData themeFor(SkyPalette palette) {
   final SkyPalette(:ground, :onGround) = palette;
   final buttonShape = RoundedRectangleBorder(
@@ -28,7 +27,6 @@ ThemeData themeFor(SkyPalette palette) {
     fontSize: 16,
     fontWeight: FontWeight.w600,
   );
-  // O Material afasta as letras, o que desfigura a Outfit.
   const flat = TextStyle(letterSpacing: 0);
   return ThemeData(
     fontFamily: 'Outfit',
@@ -70,7 +68,6 @@ ThemeData themeFor(SkyPalette palette) {
   );
 }
 
-/// Ícones do sistema legíveis sobre o que fica no topo e na base da tela.
 SystemUiOverlayStyle systemBarsFor({
   required Brightness top,
   required Brightness bottom,

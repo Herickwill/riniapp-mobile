@@ -1,7 +1,6 @@
 import 'air.dart';
 import 'place.dart';
 
-/// A estação com índice mais próxima, ou nulo se nenhuma publicou índice.
 Station? nearestWithReading(List<Station> stations, GeoPoint point) {
   Station? nearest;
   var nearestKm = double.infinity;

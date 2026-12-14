@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-"""Gera lib/domain/sao_paulo_outline.dart com a malha do IBGE."""
 import json
 import pathlib
 import urllib.request

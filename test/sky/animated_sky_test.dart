@@ -45,8 +45,6 @@ Future<Uint8List> _pixels(WidgetTester tester) async {
   }))!;
 }
 
-/// Maior diferença entre canais de cor. Misturar imagens arredonda, então duas
-/// cenas iguais podem diferir em um nível.
 int _largestGap(Uint8List a, Uint8List b) =>
     [for (var i = 0; i < a.length; i++) (a[i] - b[i]).abs()].reduce(max);
 
@@ -75,7 +73,6 @@ void main() {
           tester,
           condition,
           isDay,
-          // Pega a estrela cadente no céu limpo e a tempestade sem raio.
           Duration(seconds: condition == SkyCondition.clear ? 3 : 5),
         ),
       );

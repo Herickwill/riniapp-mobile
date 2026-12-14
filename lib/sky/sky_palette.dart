@@ -115,10 +115,8 @@ class SkyPalette {
   final Color hill;
   final Color city;
 
-  /// Texto sobre o céu.
   final Color ink;
 
-  /// Painel abaixo do horizonte e o texto sobre ele.
   final Color ground;
   final Color onGround;
 }

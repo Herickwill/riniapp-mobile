@@ -6,9 +6,6 @@ import 'package:flutter/widgets.dart';
 import '../domain/weather.dart';
 import 'sky_art.dart';
 
-/// Céu animado sobre a silhueta de São Paulo. Ocupa toda a caixa que recebe,
-/// com a cidade na borda de baixo. As cores do que vai por cima estão em
-/// `SkyPalette.of`.
 class AnimatedSky extends StatefulWidget {
   const AnimatedSky({super.key, required this.condition, required this.isDay});
 

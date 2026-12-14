@@ -6,7 +6,7 @@ import 'fakes.dart';
 
 void main() {
   test('escreve a hora da medição em São Paulo', () {
-    final now = DateTime.utc(2026, 12, 14, 1, 30); // 22h30 do dia 13
+    final now = DateTime.utc(2026, 12, 14, 1, 30);
     expect(measuredAtText(DateTime.utc(2026, 12, 14, 0), now), 'das 21h');
     expect(measuredAtText(DateTime.utc(2026, 12, 13, 4), now), 'da 1h');
     expect(

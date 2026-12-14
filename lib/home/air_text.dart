@@ -66,8 +66,6 @@ extension PollutantText on Pollutant {
   };
 }
 
-/// Poluentes ligados à irritação das vias respiratórias, do pior para o
-/// melhor. SO2 e CO só entram quando explicam o índice geral.
 List<(Pollutant, int)> shownPollutants(AirReading reading) =>
     [
       for (final MapEntry(key: pollutant, value: index)
@@ -114,13 +112,11 @@ String cityLabel(String city) => city
     )
     .join(' ');
 
-/// Por exemplo "a 1,2 km".
 String distanceText(double km) {
   final number = km < 10 ? km.toStringAsFixed(1) : km.toStringAsFixed(0);
   return 'a ${number.replaceFirst('.', ',')} km';
 }
 
-/// Por exemplo "das 20h", "de ontem às 20h" ou "de 10/12 às 20h".
 String measuredAtText(DateTime measuredAt, DateTime now) {
   final local = saoPauloTime(measuredAt);
   final today = saoPauloTime(now);
@@ -136,7 +132,6 @@ String measuredAtText(DateTime measuredAt, DateTime now) {
   return 'de $day ${hour == 1 ? 'à' : 'às'} ${hour}h';
 }
 
-/// Aviso sobre medição salva ou antiga. Nulo quando ela é recente.
 String? readingNotice(
   AirReading reading, {
   required bool isSaved,

@@ -8,11 +8,8 @@ import 'lightning.dart';
 import 'sky_palette.dart';
 import 'skyline.dart';
 
-/// Largura do desenho. A altura acompanha a proporção da caixa.
 const _width = 360.0;
 
-/// Uma cena do céu. Nuvens, astro e cidade viram imagens uma única vez, e
-/// [paint] só depende do tamanho e do instante.
 class SkyArt {
   SkyArt({
     required this.condition,
@@ -89,8 +86,6 @@ class SkyArt {
     _disc?.image.dispose();
   }
 
-  /// Pinta a cena como ela é [t] segundos depois do início. No instante zero
-  /// nunca há raio nem estrela cadente.
   void paint(Canvas canvas, Size size, double t) {
     final scale = size.width / _width;
     final height = size.height / scale;
@@ -408,9 +403,6 @@ class _Sprite {
   }
 }
 
-/// Sorteia um acontecimento por janela de [every] segundos, sempre entre o
-/// primeiro e o terceiro segundo dela. Dois seguidos ficam a pelo menos
-/// `every - 2` segundos um do outro.
 ({double age, Random random}) _occurrence(double t, {required double every}) {
   final slot = (t / every).floor();
   final random = Random(slot);

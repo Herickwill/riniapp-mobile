@@ -44,7 +44,6 @@ class AirPanel extends StatelessWidget {
   );
 }
 
-/// Tem a forma do painel de medição, para a tela não pular quando ela chega.
 class LoadingPanel extends StatelessWidget {
   const LoadingPanel({super.key});
 

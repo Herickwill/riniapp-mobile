@@ -12,10 +12,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 const pracaDaSe = GeoPoint(-23.5503, -46.6339);
 const rioDeJaneiro = GeoPoint(-22.9068, -43.1729);
 
-/// 14h20 em São Paulo.
 final afternoon = DateTime.utc(2026, 12, 13, 17, 20);
 
-/// 20h20 em São Paulo.
 final evening = DateTime.utc(2026, 12, 13, 23, 20);
 
 const moderateMessage =
@@ -60,7 +58,6 @@ Station station(
         ),
 );
 
-/// A cerca de 1,2 km da Praça da Sé.
 Station pinheiros({int index = 46, DateTime? measuredAt}) => station(
   'Pinheiros',
   point: const GeoPoint(-23.5611, -46.6339),
@@ -125,8 +122,6 @@ class FakeLocation implements LocationSource {
 Future<Never> offline([Object? _]) async =>
     throw const SourceException('sem internet');
 
-/// Um controlador com fontes falsas. Por padrão, tudo funciona e o aparelho
-/// está na Praça da Sé.
 class World {
   World._(this.cache);
 

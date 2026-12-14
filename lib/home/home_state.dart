@@ -14,12 +14,10 @@ final class HomeLoading extends HomeState {
   const HomeLoading({required super.sky});
 }
 
-/// A fonte de ar falhou e não há nada salvo.
 final class HomeFailed extends HomeState {
   const HomeFailed({required super.sky});
 }
 
-/// Estados em que a pessoa pode abrir a lista de estações.
 sealed class HomeWithStations extends HomeState {
   const HomeWithStations({
     required super.sky,
@@ -29,7 +27,6 @@ sealed class HomeWithStations extends HomeState {
 
   final List<Station> stations;
 
-  /// A fonte de ar falhou e esta é a última lista salva.
   final bool isSaved;
 }
 
@@ -54,7 +51,6 @@ final class HomeReading extends HomeWithStations {
   final Weather? weather;
 }
 
-/// A estação escolhida não publicou índice.
 final class HomeStationSilent extends HomeWithStations {
   const HomeStationSilent({
     required super.sky,
@@ -66,7 +62,6 @@ final class HomeStationSilent extends HomeWithStations {
 
   final Station station;
 
-  /// A estação com índice mais próxima da escolhida.
   final Station nearest;
 }
 
@@ -78,7 +73,6 @@ final class HomeOutsideSaoPaulo extends HomeWithStations {
   });
 }
 
-/// Sem localização e sem estação escolhida.
 final class HomeNeedsStation extends HomeWithStations {
   const HomeNeedsStation({
     required super.sky,

@@ -3,7 +3,6 @@ import 'dart:ui';
 
 import 'sky_palette.dart';
 
-/// Nuvem chapada de três tons, com a base reta.
 void paintCloud(Canvas canvas, Size size, Random random, SkyPalette palette) {
   final Size(:width, :height) = size;
   final count = 5 + random.nextInt(3);

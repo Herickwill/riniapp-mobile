@@ -1,7 +1,5 @@
 import 'air.dart';
 
-/// Estações em que todas as palavras da busca aparecem no nome ou na cidade,
-/// em ordem alfabética.
 List<Station> searchStations(List<Station> stations, String query) {
   final words = _fold(query).split(' ').where((word) => word.isNotEmpty);
   return stations.where((station) {

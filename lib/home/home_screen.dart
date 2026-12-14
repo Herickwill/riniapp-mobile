@@ -132,7 +132,6 @@ class _HomeScreenState extends State<HomeScreen> {
   );
 }
 
-/// O céu ocupa o que sobra acima do painel. Se não couber, a tela rola.
 class _Horizon extends StatelessWidget {
   const _Horizon({
     required this.sky,
@@ -141,7 +140,6 @@ class _Horizon extends StatelessWidget {
     required this.onRefresh,
   });
 
-  /// Em 360 de largura, deixa o texto acima do prédio mais alto.
   static const _cityHeight = 176.0;
 
   final Sky sky;
@@ -279,7 +277,6 @@ class _ReadingHeader extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Desfaz a folga que a fonte deixa à esquerda do número.
               Transform.translate(
                 offset: const Offset(-3, 0),
                 child: Text(

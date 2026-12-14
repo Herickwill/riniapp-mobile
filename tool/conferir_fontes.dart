@@ -9,7 +9,6 @@ import 'package:riniapp/domain/sao_paulo.dart';
 
 const _pracaDaSe = GeoPoint(-23.5503, -46.6339);
 
-/// Consulta as fontes reais. Uso: `dart run tool/conferir_fontes.dart`.
 Future<void> main() async {
   final client = cetesbClient();
   try {

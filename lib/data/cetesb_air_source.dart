@@ -26,7 +26,6 @@ const _pollutantCodes = {
   'SO2': Pollutant.so2,
 };
 
-/// Índices de um poluente por estação e hora local.
 typedef _Indexes = Map<(String, DateTime), int>;
 
 const _unexpected = SourceException('A CETESB mudou o formato da resposta');
@@ -56,7 +55,6 @@ class CetesbAirSource implements AirSource {
     return stations;
   }
 
-  /// Vazio se a camada falhar: o índice geral vale mais que o detalhe.
   Future<_Indexes> _indexes(int layer) async {
     try {
       final rows = await _rows(layer, const Duration(seconds: 5), {
@@ -89,7 +87,6 @@ class CetesbAirSource implements AirSource {
   }
 }
 
-/// Nulo quando a linha está incompleta. Assim, ela não derruba as outras.
 Station? _station(Object? row, Map<Pollutant, _Indexes> byPollutant) {
   if (row case {
     'attributes': {
@@ -114,7 +111,6 @@ Station? _station(Object? row, Map<Pollutant, _Indexes> byPollutant) {
   return null;
 }
 
-/// Nulo quando o poluente ou a hora são desconhecidos.
 AirReading? _reading(
   String station,
   int index,
@@ -146,7 +142,6 @@ AirReading? _reading(
   );
 }
 
-/// Nulo quando a estação não mediu o poluente ou a linha está incompleta.
 MapEntry<(String, DateTime), int>? _index(Object? row) {
   if (row case {
     'attributes': {

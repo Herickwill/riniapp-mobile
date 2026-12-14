@@ -11,7 +11,6 @@ import 'package:riniapp/domain/source_exception.dart';
 
 String _fixture(String name) => File('test/fixtures/$name').readAsStringSync();
 
-/// CETESB com as respostas gravadas. [bodies] troca a resposta de uma camada.
 CetesbAirSource _cetesb({
   Map<int, String> bodies = const {},
   int? offline,
@@ -54,7 +53,6 @@ void main() {
   test('converte a hora de São Paulo no instante correto', () async {
     final station = await _station(_cetesb(), 'Parque D.Pedro II');
 
-    // A CETESB publicou 20:00 em São Paulo, que é UTC-3.
     expect(station.reading!.measuredAt, DateTime.utc(2026, 12, 13, 23));
   });
 
